@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>你的名字｜个人介绍</title>
+  <meta name="description" content="这是一个简洁、响应式的个人自我介绍网页模板，适合初学者一键上线。" />
+  <!-- Open Graph for link preview -->
+  <meta property="og:title" content="你的名字｜个人介绍" />
+  <meta property="og:description" content="你好！这是我的个人主页，欢迎来访～" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://picsum.photos/800/420" />
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #111736;
+      --text: #e7eaf6;
+      --muted: #aab1d4;
+      --brand: #7aa2ff;
+      --brand-2: #9bffcf;
+      --ring: rgba(122,162,255,0.45);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 20% -10%, #1b2350 0%, transparent 60%),
+                  radial-gradient(800px 400px at 120% 10%, #18324b 0%, transparent 50%),
+                  var(--bg);
+      color:var(--text); line-height:1.6;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{opacity:.9}
+    .container{max-width:1000px; margin:0 auto; padding:24px;}
+    header{
+      position:sticky; top:0; backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(11,16,32,.85), rgba(11,16,32,.45));
+      border-bottom:1px solid rgba(255,255,255,.06);
+      z-index:10;
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px;}
+    .nav a{padding:12px 10px; font-weight:600; color:var(--muted)}
+    .nav a.active, .nav a:hover{color:var(--text)}
+
+    .hero{display:grid; grid-template-columns: 160px 1fr; gap:24px; align-items:center; margin:40px 0 24px}
+    .avatar{width:160px; height:160px; border-radius:24px; overflow:hidden; border:1px solid rgba(255,255,255,.1); box-shadow: 0 10px 30px rgba(0,0,0,.35)}
+    .avatar img{width:100%; height:100%; object-fit:cover}
+    .tag{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:rgba(122,162,255,.12); color:#cfe0ff; font-size:12px; border:1px solid rgba(122,162,255,.22)}
+    h1{margin:8px 0 6px; font-size:34px; line-height:1.2}
+    .subtitle{color:var(--muted)}
+
+    .grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:16px}
+
+    .card{
+      grid-column: span 12;
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px; padding:20px; position:relative;
+    }
+    .card:focus-within{outline:2px solid var(--ring)}
+
+    @media (min-width: 820px){
+      .card.split{grid-column: span 8}
+      .card.aside{grid-column: span 4}
+    }
+
+    .card h2{margin:0 0 10px; font-size:20px}
+    .muted{color:var(--muted)}
+    .list{margin:12px 0 0; padding:0; list-style:none}
+    .list li{padding:10px 12px; border-radius:12px; border:1px dashed rgba(255,255,255,.08); margin-bottom:8px}
+
+    .skills{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); font-size:13px}
+
+    .projects{display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:16px}
+    .project{
+      border:1px solid rgba(255,255,255,.08); border-radius:16px; overflow:hidden; background: #0e1531;
+    }
+    .project img{width:100%; height:140px; object-fit:cover; display:block}
+    .project .p-body{padding:14px}
+
+    .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:14px}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); color:var(--text); font-weight:600}
+    .btn.primary{background:linear-gradient(90deg, var(--brand), var(--brand-2)); color:#0b1020; border:none}
+    .btn:hover{transform:translateY(-1px)}
+
+    footer{margin:40px 0 16px; text-align:center; color:var(--muted); font-size:14px}
+
+    /* 辅助的小装饰 */
+    .glow{position:absolute; inset:-1px; border-radius:18px; background: radial-gradient(300px 100px at 20% 0%, rgba(122,162,255,.15), transparent 70%), radial-gradient(200px 120px at 100% 0%, rgba(155,255,207,.12), transparent 70%); mask: linear-gradient(#000, transparent 70%); pointer-events:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div style="display:flex; align-items:center; gap:10px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" stroke="currentColor" stroke-width="1.2"/></svg>
+        <strong>你的名字</strong>
+      </div>
+      <nav style="display:flex; gap:6px">
+        <a href="#about" class="active">关于我</a>
+        <a href="#skills">技能</a>
+        <a href="#projects">项目/成果</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 顶部自我介绍区 -->
+    <section class="hero card" id="about">
+      <div class="glow"></div>
+      <div class="avatar" aria-hidden="true">
+        <!-- 替换为你的照片 URL -->
+        <img src="https://picsum.photos/400" alt="个人头像占位图" />
+      </div>
+      <div>
+        <span class="tag">👋 你好，我是</span>
+        <h1>你的名字</h1>
+        <p class="subtitle">一句话简介：例如「基础心理学博士 / 研究方向：内感受与心理健康 / 擅长R与Python数据分析」</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">与我联系</a>
+          <a class="btn" href="#projects">查看项目</a>
+          <!-- 替换为你的PDF 简历链接，如 resume.pdf 放在同目录即可 -->
+          <a class="btn" href="resume.pdf" download>下载简历 PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主要内容区：左主右侧栏 -->
+    <div class="grid">
+      <section class="card split" aria-labelledby="intro-title">
+        <div class="glow"></div>
+        <h2 id="intro-title">自我介绍</h2>
+        <p>（用三四句话介绍你：教育背景、研究兴趣、代表性技能或成就。内容示例）我目前在西南大学攻读/已获 <strong>基础心理学博士</strong> 学位，关注 <em>胃—脑耦合、内感受与心理健康</em>。熟练使用 R 与 Python 进行数据清洗、统计建模与可视化，具备系统综述与三水平元分析的经验。</p>
+        <ul class="list">
+          <li>🎯 研究兴趣：内感受、食物奖励、肠—脑轴</li>
+          <li>📚 发表论文：SCI 期刊论文 8 篇（可写出代表作或链接）</li>
+          <li>🛠️ 常用工具：R、Python、LaTeX、GitHub</li>
+        </ul>
+      </section>
+
+      <aside class="card aside" id="skills" aria-labelledby="skills-title">
+        <div class="glow"></div>
+        <h2 id="skills-title">技能关键词</h2>
+        <div class="skills">
+          <span class="chip">R（tidyverse, meta, metafor）</span>
+          <span class="chip">Python（pandas, numpy, matplotlib）</span>
+          <span class="chip">三水平元分析</span>
+          <span class="chip">机器学习基础</span>
+          <span class="chip">数据可视化</span>
+          <span class="chip">科研写作</span>
+        </div>
+      </aside>
+
+      <section class="card split" id="projects" aria-labelledby="proj-title">
+        <div class="glow"></div>
+        <h2 id="proj-title">项目 / 成果</h2>
+        <div class="projects">
+          <!-- 项目卡片示例：替换标题、描述、链接与图片 -->
+          <article class="project">
+            <img src="https://picsum.photos/seed/a/800/400" alt="项目预览图占位" />
+            <div class="p-body">
+              <h3>胃脑耦合与心理健康</h3>
+              <p class="muted">复现 Stomach–brain coupling 相关分析，探索精神健康维度指标。</p>
+              <p><a href="#" target="_blank" rel="noopener">论文/代码链接</a></p>
+            </div>
+          </article>
+          <article class="project">
+            <img src="https://picsum.photos/seed/b/800/400" alt="项目预览图占位" />
+            <div class="p-body">
+              <h3>三水平元分析工具链</h3>
+              <p class="muted">从数据清洗到模型拟合的可复用脚本，含示例与可视化。</p>
+              <p><a href="#" target="_blank" rel="noopener">GitHub仓库</a></p>
+            </div>
+          </article>
+          <article class="project">
+            <img src="https://picsum.photos/seed/c/800/400" alt="项目预览图占位" />
+            <div class="p-body">
+              <h3>饮食奖励综述图解</h3>
+              <p class="muted">面向非专业读者的可视化科普，涵盖肠—脑奖励通路。</p>
+              <p><a href="#" target="_blank" rel="noopener">在线页面</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="card aside" aria-labelledby="links-title">
+        <div class="glow"></div>
+        <h2 id="links-title">社交与链接</h2>
+        <ul class="list">
+          <li>📧 邮箱：<a id="mailto" href="mailto:yourname@example.com">yourname@example.com</a></li>
+          <li>🐙 GitHub：<a href="https://github.com/yourname" target="_blank" rel="noopener">@yourname</a></li>
+          <li>🔗 ORCID / Google Scholar：<a href="#" target="_blank" rel="noopener">点此添加</a></li>
+          <li>📝 博客：<a href="#" target="_blank" rel="noopener">yourblog.example</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- 联系我 -->
+    <section class="card" id="contact" aria-labelledby="contact-title">
+      <div class="glow"></div>
+      <h2 id="contact-title">联系我</h2>
+      <p class="muted">下面的按钮会打开你的邮件客户端（mailto）。你也可以把邮箱地址换成你的常用邮箱。</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:yourname@example.com?subject=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%83%B3%E8%81%94%E7%B3%BB&body=%E7%8E%B0%E5%9C%A8%E5%B0%B1%E6%9C%89%E4%BA%8B%E6%83%85%E6%83%B3%E6%89%BE%E4%BD%A0...">📮 发送邮件</a>
+        <a class="btn" href="#about">⬆️ 返回顶部</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="y"></span> 你的名字 · 用原生 HTML/CSS 构建
+  </footer>
+
+  <script>
+    // 自动填充年份
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // 简单的导航激活状态（根据滚动位置）
+    const links = Array.from(document.querySelectorAll('header nav a'));
+    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const onScroll = () => {
+      const pos = window.scrollY + 120;
+      let active = 0;
+      sections.forEach((sec, i) => { if (sec.offsetTop <= pos) active = i; });
+      links.forEach((a, i) => a.classList.toggle('active', i === active));
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+
+  <!-- 使用小贴士：
+    1) 把本文件保存为 index.html（名字必须是 index.html，方便一键部署）。
+    2) 将“你的名字”“头像链接”“邮箱”等替换成你的真实信息。
+    3) 如果有 PDF 简历，把文件命名为 resume.pdf，和 index.html 放在同一文件夹。
+  -->
+</body>
+</html>
